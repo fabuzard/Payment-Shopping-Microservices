@@ -1,3 +1,10 @@
+// @title Auth Service API
+// @version 1.0
+// @description Auth service API for managing authentication and user management
+// @host localhost:8080
+// @BasePath /
+// @schemes http
+
 package main
 
 import (
@@ -11,7 +18,10 @@ import (
 	"log"
 	"os"
 
+	_ "auth-service/docs"
+
 	"github.com/labstack/echo/v4"
+	echoSwagger "github.com/swaggo/echo-swagger"
 )
 
 func main() {
@@ -43,8 +53,8 @@ func main() {
 	// 6. Setup Echo server
 	e := echo.New()
 
-	// Logger
-	// e.Use(middleware.MiddlewareLogging)
+	// swagger
+	e.GET("/swagger/*", echoSwagger.WrapHandler)
 
 	// Endpoints
 

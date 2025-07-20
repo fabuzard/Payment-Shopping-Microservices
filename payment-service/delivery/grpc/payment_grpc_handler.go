@@ -2,7 +2,6 @@ package grpc
 
 import (
 	"context"
-	"payment-service/helpers"
 	"payment-service/pb"
 	"payment-service/service"
 	"time"
@@ -20,11 +19,6 @@ func NewPaymentGRPCHandler(paymentService service.PaymentService) *PaymentGRPCHa
 	return &PaymentGRPCHandler{paymentService: paymentService}
 }
 func (h *PaymentGRPCHandler) GetPayments(ctx context.Context, req *pb.GetPaymentsRequest) (*pb.GetPaymentsResponse, error) {
-	_, err := helpers.ExtractUserIDFromToken(ctx)
-
-	if err != nil {
-		return nil, status.Error(codes.Unauthenticated, "invalid token")
-	}
 
 	payments, err := h.paymentService.GetAllPayments()
 	if err != nil {
@@ -46,10 +40,6 @@ func (h *PaymentGRPCHandler) GetPayments(ctx context.Context, req *pb.GetPayment
 }
 
 func (h *PaymentGRPCHandler) GetPaymentByID(ctx context.Context, req *pb.GetPaymentByIDRequest) (*pb.GetPaymentByIDResponse, error) {
-	_, err := helpers.ExtractUserIDFromToken(ctx)
-	if err != nil {
-		return nil, status.Error(codes.Unauthenticated, "invalid token")
-	}
 
 	payment, err := h.paymentService.GetPaymentByID(req.GetId())
 	if err != nil {
@@ -68,12 +58,8 @@ func (h *PaymentGRPCHandler) GetPaymentByID(ctx context.Context, req *pb.GetPaym
 }
 
 func (h *PaymentGRPCHandler) DeletePaymentByID(ctx context.Context, req *pb.DeletePaymentByIDRequest) (*pb.DeletePaymentByIDResponse, error) {
-	_, err := helpers.ExtractUserIDFromToken(ctx)
-	if err != nil {
-		return nil, status.Error(codes.Unauthenticated, "invalid token")
-	}
 
-	err = h.paymentService.DeletePaymentByID(req.GetId())
+	err := h.paymentService.DeletePaymentByID(req.GetId())
 	if err != nil {
 		return nil, status.Error(codes.NotFound, "failed to delete payment")
 	}

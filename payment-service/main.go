@@ -1,3 +1,12 @@
+// @title Payment Service API
+// @version 1.0
+// @description Payment Service API for managing payments
+// @host localhost:8081
+// @BasePath /
+// @schemes http
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
 package main
 
 import (
@@ -16,8 +25,11 @@ import (
 	"payment-service/routes"
 	"payment-service/service"
 
+	_ "payment-service/docs"
+
 	"github.com/go-playground/validator"
 	"github.com/labstack/echo/v4"
+	echoSwagger "github.com/swaggo/echo-swagger"
 	"google.golang.org/grpc"
 )
 
@@ -59,6 +71,9 @@ func main() {
 	e := echo.New()
 	e.Validator = &helpers.CustomValidator{Validator: validator.New()}
 	routes.RegisterRoutes(e, h)
+
+	// swagger
+	e.GET("/swagger/*", echoSwagger.WrapHandler)
 
 	port := os.Getenv("PORT")
 	if port == "" {

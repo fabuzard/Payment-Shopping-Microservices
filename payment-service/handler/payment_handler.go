@@ -17,6 +17,18 @@ func NewPaymentHandler(s service.PaymentService) *PaymentHandler {
 	return &PaymentHandler{service: s}
 }
 
+// CreatePayment godoc
+// @Summary Create a new payment
+// @Description Create a payment (requires JWT)
+// @Tags Payments
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param payment body dto.CreatePaymentRequest true "Payment request"
+// @Success 201 {object} dto.PaymentResponse
+// @Failure 400 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /payments [post]
 func (h *PaymentHandler) Create(c echo.Context) error {
 	var req dto.CreatePaymentRequest
 	if err := c.Bind(&req); err != nil {
