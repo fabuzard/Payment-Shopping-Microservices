@@ -19,6 +19,7 @@ import (
 	grpcDelivery "payment-service/delivery/grpc"
 	"payment-service/handler"
 	"payment-service/helpers"
+	"payment-service/jobs"
 	"payment-service/middleware"
 	"payment-service/pb"
 	"payment-service/repository"
@@ -29,6 +30,7 @@ import (
 
 	"github.com/go-playground/validator"
 	"github.com/labstack/echo/v4"
+	"github.com/robfig/cron"
 	echoSwagger "github.com/swaggo/echo-swagger"
 	"google.golang.org/grpc"
 )
@@ -74,6 +76,25 @@ func main() {
 
 	// swagger
 	e.GET("/swagger/*", echoSwagger.WrapHandler)
+
+	// Cron Jobs
+	c := cron.New()
+
+	// ran every day at midnight
+	err = c.AddFunc("0 0 * * *", func() {
+		jobs.MarkPendingAsFailed(db)
+	})
+	if err != nil {
+		log.Fatalf("Failed to schedule MarkPendingAsFailed cronjob: %v", err)
+	}
+	// ran every day at midnight
+	err = c.AddFunc("0 0 * * *", func() {
+		jobs.DeleteFailedPayments(db)
+	})
+	if err != nil {
+		log.Fatalf("Failed to schedule DeleteFailedPayments cronjob: %v", err)
+	}
+	c.Start()
 
 	port := os.Getenv("PORT")
 	if port == "" {
