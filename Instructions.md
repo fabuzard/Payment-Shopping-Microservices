@@ -36,3 +36,6 @@ how to test grpc:
   "id": "6873cc7057d115a1ac1fa0b4"
 }
 
+
+
+Deployed on public static url: 35.219.126.117
