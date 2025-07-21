@@ -9,6 +9,7 @@ import (
 	"google.golang.org/grpc"
 )
 
+// Setup and start the grpc server
 func StartGRPCServer(paymentService service.PaymentService) {
 	lis, err := net.Listen("tcp", ":50051")
 	if err != nil {

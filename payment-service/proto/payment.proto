@@ -5,6 +5,7 @@ package payment;
 option go_package = "./pb;pb";
 
 service PaymentService {
+  rpc createPayment(CreatePaymentRequest) returns (CreatePaymentResponse);
   rpc GetPayments(GetPaymentsRequest) returns (GetPaymentsResponse);
   rpc GetPaymentByID(GetPaymentByIDRequest) returns (GetPaymentByIDResponse);
   rpc DeletePaymentByID(DeletePaymentByIDRequest) returns (DeletePaymentByIDResponse);
@@ -30,6 +31,14 @@ message DeletePaymentByIDRequest {
 
 message DeletePaymentByIDResponse {
   bool success = 1;
+}
+
+message CreatePaymentRequest {
+  string email = 1;       
+  double amount = 2;     
+}
+message CreatePaymentResponse {
+  Payment payment = 1;
 }
 
 message Payment {

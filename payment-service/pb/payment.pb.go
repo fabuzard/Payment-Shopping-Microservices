@@ -277,6 +277,102 @@ func (x *DeletePaymentByIDResponse) GetSuccess() bool {
 	return false
 }
 
+type CreatePaymentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	Amount        float64                `protobuf:"fixed64,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreatePaymentRequest) Reset() {
+	*x = CreatePaymentRequest{}
+	mi := &file_payment_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreatePaymentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreatePaymentRequest) ProtoMessage() {}
+
+func (x *CreatePaymentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreatePaymentRequest.ProtoReflect.Descriptor instead.
+func (*CreatePaymentRequest) Descriptor() ([]byte, []int) {
+	return file_payment_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CreatePaymentRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *CreatePaymentRequest) GetAmount() float64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+type CreatePaymentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Payment       *Payment               `protobuf:"bytes,1,opt,name=payment,proto3" json:"payment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreatePaymentResponse) Reset() {
+	*x = CreatePaymentResponse{}
+	mi := &file_payment_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreatePaymentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreatePaymentResponse) ProtoMessage() {}
+
+func (x *CreatePaymentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreatePaymentResponse.ProtoReflect.Descriptor instead.
+func (*CreatePaymentResponse) Descriptor() ([]byte, []int) {
+	return file_payment_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *CreatePaymentResponse) GetPayment() *Payment {
+	if x != nil {
+		return x.Payment
+	}
+	return nil
+}
+
 type Payment struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -290,7 +386,7 @@ type Payment struct {
 
 func (x *Payment) Reset() {
 	*x = Payment{}
-	mi := &file_payment_proto_msgTypes[6]
+	mi := &file_payment_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -302,7 +398,7 @@ func (x *Payment) String() string {
 func (*Payment) ProtoMessage() {}
 
 func (x *Payment) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_proto_msgTypes[6]
+	mi := &file_payment_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -315,7 +411,7 @@ func (x *Payment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Payment.ProtoReflect.Descriptor instead.
 func (*Payment) Descriptor() ([]byte, []int) {
-	return file_payment_proto_rawDescGZIP(), []int{6}
+	return file_payment_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Payment) GetId() string {
@@ -368,15 +464,21 @@ const file_payment_proto_rawDesc = "" +
 	"\x18DeletePaymentByIDRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"5\n" +
 	"\x19DeletePaymentByIDResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\"~\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"D\n" +
+	"\x14CreatePaymentRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\x12\x16\n" +
+	"\x06amount\x18\x02 \x01(\x01R\x06amount\"C\n" +
+	"\x15CreatePaymentResponse\x12*\n" +
+	"\apayment\x18\x01 \x01(\v2\x10.payment.PaymentR\apayment\"~\n" +
 	"\aPayment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x16\n" +
 	"\x06status\x18\x03 \x01(\tR\x06status\x12\x16\n" +
 	"\x06amount\x18\x04 \x01(\x01R\x06amount\x12\x1d\n" +
 	"\n" +
-	"created_at\x18\x05 \x01(\tR\tcreatedAt2\x89\x02\n" +
-	"\x0ePaymentService\x12H\n" +
+	"created_at\x18\x05 \x01(\tR\tcreatedAt2\xd9\x02\n" +
+	"\x0ePaymentService\x12N\n" +
+	"\rcreatePayment\x12\x1d.payment.CreatePaymentRequest\x1a\x1e.payment.CreatePaymentResponse\x12H\n" +
 	"\vGetPayments\x12\x1b.payment.GetPaymentsRequest\x1a\x1c.payment.GetPaymentsResponse\x12Q\n" +
 	"\x0eGetPaymentByID\x12\x1e.payment.GetPaymentByIDRequest\x1a\x1f.payment.GetPaymentByIDResponse\x12Z\n" +
 	"\x11DeletePaymentByID\x12!.payment.DeletePaymentByIDRequest\x1a\".payment.DeletePaymentByIDResponseB\tZ\a./pb;pbb\x06proto3"
@@ -393,7 +495,7 @@ func file_payment_proto_rawDescGZIP() []byte {
 	return file_payment_proto_rawDescData
 }
 
-var file_payment_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_payment_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_payment_proto_goTypes = []any{
 	(*GetPaymentsRequest)(nil),        // 0: payment.GetPaymentsRequest
 	(*GetPaymentsResponse)(nil),       // 1: payment.GetPaymentsResponse
@@ -401,22 +503,27 @@ var file_payment_proto_goTypes = []any{
 	(*GetPaymentByIDResponse)(nil),    // 3: payment.GetPaymentByIDResponse
 	(*DeletePaymentByIDRequest)(nil),  // 4: payment.DeletePaymentByIDRequest
 	(*DeletePaymentByIDResponse)(nil), // 5: payment.DeletePaymentByIDResponse
-	(*Payment)(nil),                   // 6: payment.Payment
+	(*CreatePaymentRequest)(nil),      // 6: payment.CreatePaymentRequest
+	(*CreatePaymentResponse)(nil),     // 7: payment.CreatePaymentResponse
+	(*Payment)(nil),                   // 8: payment.Payment
 }
 var file_payment_proto_depIdxs = []int32{
-	6, // 0: payment.GetPaymentsResponse.payments:type_name -> payment.Payment
-	6, // 1: payment.GetPaymentByIDResponse.payment:type_name -> payment.Payment
-	0, // 2: payment.PaymentService.GetPayments:input_type -> payment.GetPaymentsRequest
-	2, // 3: payment.PaymentService.GetPaymentByID:input_type -> payment.GetPaymentByIDRequest
-	4, // 4: payment.PaymentService.DeletePaymentByID:input_type -> payment.DeletePaymentByIDRequest
-	1, // 5: payment.PaymentService.GetPayments:output_type -> payment.GetPaymentsResponse
-	3, // 6: payment.PaymentService.GetPaymentByID:output_type -> payment.GetPaymentByIDResponse
-	5, // 7: payment.PaymentService.DeletePaymentByID:output_type -> payment.DeletePaymentByIDResponse
-	5, // [5:8] is the sub-list for method output_type
-	2, // [2:5] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	8, // 0: payment.GetPaymentsResponse.payments:type_name -> payment.Payment
+	8, // 1: payment.GetPaymentByIDResponse.payment:type_name -> payment.Payment
+	8, // 2: payment.CreatePaymentResponse.payment:type_name -> payment.Payment
+	6, // 3: payment.PaymentService.createPayment:input_type -> payment.CreatePaymentRequest
+	0, // 4: payment.PaymentService.GetPayments:input_type -> payment.GetPaymentsRequest
+	2, // 5: payment.PaymentService.GetPaymentByID:input_type -> payment.GetPaymentByIDRequest
+	4, // 6: payment.PaymentService.DeletePaymentByID:input_type -> payment.DeletePaymentByIDRequest
+	7, // 7: payment.PaymentService.createPayment:output_type -> payment.CreatePaymentResponse
+	1, // 8: payment.PaymentService.GetPayments:output_type -> payment.GetPaymentsResponse
+	3, // 9: payment.PaymentService.GetPaymentByID:output_type -> payment.GetPaymentByIDResponse
+	5, // 10: payment.PaymentService.DeletePaymentByID:output_type -> payment.DeletePaymentByIDResponse
+	7, // [7:11] is the sub-list for method output_type
+	3, // [3:7] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_payment_proto_init() }
@@ -430,7 +537,7 @@ func file_payment_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_payment_proto_rawDesc), len(file_payment_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

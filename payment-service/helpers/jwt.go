@@ -31,9 +31,6 @@ func ExtractUserIDFromToken(ctx context.Context) (string, error) {
 
 	tokenStr := strings.TrimPrefix(rawToken, prefix)
 
-	// Debug print
-	fmt.Println("🔑 Raw JWT token string:", tokenStr)
-
 	secretKey := os.Getenv("JWT_SECRET")
 	if secretKey == "" {
 		return "", errors.New("JWT_SECRET not set in environment")
@@ -59,9 +56,6 @@ func ExtractUserIDFromToken(ctx context.Context) (string, error) {
 	if !ok {
 		return "", errors.New("token claims are not of type MapClaims")
 	}
-
-	// Debug print
-	fmt.Println("📦 JWT Claims:", claims)
 
 	userID, ok := claims["sub"].(string)
 	if !ok {

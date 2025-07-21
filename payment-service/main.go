@@ -51,7 +51,7 @@ func main() {
 	h := handler.NewPaymentHandler(svc)
 	grpcHandler := grpcDelivery.NewPaymentGRPCHandler(svc)
 
-	// --- Run gRPC Server ---
+	// --- Run grpc concurrently for both rest and grpc ---
 	go func() {
 		lis, err := net.Listen("tcp", ":50051")
 		if err != nil {

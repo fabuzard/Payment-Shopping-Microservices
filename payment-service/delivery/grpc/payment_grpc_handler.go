@@ -2,6 +2,7 @@ package grpc
 
 import (
 	"context"
+	"payment-service/model"
 	"payment-service/pb"
 	"payment-service/service"
 	"time"
@@ -18,6 +19,33 @@ type PaymentGRPCHandler struct {
 func NewPaymentGRPCHandler(paymentService service.PaymentService) *PaymentGRPCHandler {
 	return &PaymentGRPCHandler{paymentService: paymentService}
 }
+
+// GRPC create payment
+func (h *PaymentGRPCHandler) CreatePayment(ctx context.Context, req *pb.CreatePaymentRequest) (*pb.CreatePaymentResponse, error) {
+	if req.GetEmail() == "" || req.GetAmount() <= 0 {
+		return nil, status.Error(codes.InvalidArgument, "email and amount are required")
+	}
+	payment := &model.Payment{
+		Email:  req.GetEmail(),
+		Amount: req.GetAmount(),
+	}
+	created, err := h.paymentService.Create(payment)
+	if err != nil {
+		return nil, status.Error(codes.Internal, "failed to create payment")
+	}
+	return &pb.CreatePaymentResponse{
+		Payment: &pb.Payment{
+			Id:        created.ID,
+			Email:     created.Email,
+			Status:    created.Status,
+			Amount:    created.Amount,
+			CreatedAt: created.CreatedAt.Format(time.RFC3339),
+		},
+	}, nil
+}
+
+// GRPC get all payments
+
 func (h *PaymentGRPCHandler) GetPayments(ctx context.Context, req *pb.GetPaymentsRequest) (*pb.GetPaymentsResponse, error) {
 
 	payments, err := h.paymentService.GetAllPayments()
@@ -39,6 +67,7 @@ func (h *PaymentGRPCHandler) GetPayments(ctx context.Context, req *pb.GetPayment
 	return &pb.GetPaymentsResponse{Payments: res}, nil
 }
 
+// GRPC get payment by ID
 func (h *PaymentGRPCHandler) GetPaymentByID(ctx context.Context, req *pb.GetPaymentByIDRequest) (*pb.GetPaymentByIDResponse, error) {
 
 	payment, err := h.paymentService.GetPaymentByID(req.GetId())
@@ -57,6 +86,7 @@ func (h *PaymentGRPCHandler) GetPaymentByID(ctx context.Context, req *pb.GetPaym
 	}, nil
 }
 
+// GRPC delete payment by ID
 func (h *PaymentGRPCHandler) DeletePaymentByID(ctx context.Context, req *pb.DeletePaymentByIDRequest) (*pb.DeletePaymentByIDResponse, error) {
 
 	err := h.paymentService.DeletePaymentByID(req.GetId())

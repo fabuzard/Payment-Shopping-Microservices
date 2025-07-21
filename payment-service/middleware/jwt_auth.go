@@ -12,6 +12,7 @@ import (
 	"google.golang.org/grpc/metadata"
 )
 
+// JWT authentication middleware for grpc
 func UnaryJWTAuthInterceptor(secret []byte) grpc.UnaryServerInterceptor {
 	return func(
 		ctx context.Context,
