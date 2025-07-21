@@ -18,6 +18,18 @@ func NewPaymentHandler(client pb.PaymentServiceClient) *PaymentHandler {
 	return &PaymentHandler{PaymentClient: client}
 }
 
+// CreatePayment godoc
+// @Summary Create a new payment
+// @Description Create a payment (requires JWT)
+// @Tags Payments
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param payment body dto.CreatePaymentRequest true "Payment request"
+// @Success 201 {object} dto.PaymentResponse
+// @Failure 400 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /payments [post]
 func (h *PaymentHandler) CreatePayment(c echo.Context) error {
 	// Decode request
 	req := new(pb.CreatePaymentRequest)
@@ -46,6 +58,16 @@ func (h *PaymentHandler) CreatePayment(c echo.Context) error {
 	return c.JSON(http.StatusOK, res)
 }
 
+// GetPayments godoc
+// @Summary Get all payments
+// @Description Retrieve all payments for the authenticated user (requires JWT)
+// @Tags Payments
+// @Produce json
+// @Security BearerAuth
+// @Success 200 {object} dto.PaymentResponse
+// @Failure 401 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /payments [get]
 func (h *PaymentHandler) GetPayments(c echo.Context) error {
 	authHeader := c.Request().Header.Get("Authorization")
 	if authHeader == "" {
@@ -67,6 +89,18 @@ func (h *PaymentHandler) GetPayments(c echo.Context) error {
 	return c.JSON(http.StatusOK, res)
 }
 
+// GetPaymentByID godoc
+// @Summary Get a payment by ID
+// @Description Retrieve a specific payment by its ID (requires JWT)
+// @Tags Payments
+// @Produce json
+// @Security BearerAuth
+// @Param id path string true "Payment ID"
+// @Success 200 {object} dto.PaymentResponse
+// @Failure 400 {object} dto.ErrorResponse
+// @Failure 401 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /payments/{id} [get]
 func (h *PaymentHandler) GetPaymentByID(c echo.Context) error {
 	authHeader := c.Request().Header.Get("Authorization")
 	if authHeader == "" {
@@ -95,6 +129,18 @@ func (h *PaymentHandler) GetPaymentByID(c echo.Context) error {
 	return c.JSON(http.StatusOK, res)
 }
 
+// DeletePaymentByID godoc
+// @Summary Delete a payment by ID
+// @Description Delete a specific payment by its ID (requires JWT)
+// @Tags Payments
+// @Produce json
+// @Security BearerAuth
+// @Param id path string true "Payment ID"
+// @Success 200 {object} dto.PaymentResponse
+// @Failure 400 {object} dto.ErrorResponse
+// @Failure 401 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /payments/{id} [delete]
 func (h *PaymentHandler) DeletePaymentByID(c echo.Context) error {
 	authHeader := c.Request().Header.Get("Authorization")
 	if authHeader == "" {

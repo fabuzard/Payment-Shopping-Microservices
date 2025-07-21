@@ -8,6 +8,17 @@ import (
 	"github.com/labstack/echo/v4"
 )
 
+// LoginHandler godoc
+// @Summary      Login user
+// @Description  Forwards login request to auth-service
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Param        credentials body map[string]string true "User credentials"
+// @Success      200 {object} map[string]interface{}
+// @Failure      400 {object} map[string]string
+// @Failure      500 {object} map[string]string
+// @Router       /login [post]
 func LoginHandler(c echo.Context) error {
 	authURL := "http://localhost:8080/login" // This points to auth-service
 
@@ -29,6 +40,17 @@ func LoginHandler(c echo.Context) error {
 	return c.Blob(resp.StatusCode, "application/json", respBody)
 }
 
+// RegisterHandler godoc
+// @Summary      Register user
+// @Description  Forwards registration request to auth-service
+// @Tags         Auth
+// @Accept       json
+// @Produce      json
+// @Param        registration body map[string]string true "User registration"
+// @Success      201 {object} map[string]interface{}
+// @Failure      400 {object} map[string]string
+// @Failure      500 {object} map[string]string
+// @Router       /register [post]
 func RegisterHandler(c echo.Context) error {
 	authURL := "http://localhost:8080/register" // Points to auth-service
 
