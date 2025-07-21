@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"io"
 	"net/http"
+	"os"
 
 	"github.com/labstack/echo/v4"
 )
@@ -20,7 +21,7 @@ import (
 // @Failure      500 {object} map[string]string
 // @Router       /login [post]
 func LoginHandler(c echo.Context) error {
-	authURL := "http://localhost:8080/login" // This points to auth-service
+	authURL := os.Getenv("AUTH_SERVICE_ADDR") + "/login" // This points to auth-service
 
 	// Read request body
 	reqBody, err := io.ReadAll(c.Request().Body)
@@ -52,7 +53,7 @@ func LoginHandler(c echo.Context) error {
 // @Failure      500 {object} map[string]string
 // @Router       /register [post]
 func RegisterHandler(c echo.Context) error {
-	authURL := "http://localhost:8080/register" // Points to auth-service
+	authURL := os.Getenv("AUTH_SERVICE_ADDR") + "/register"
 
 	// Read request body
 	reqBody, err := io.ReadAll(c.Request().Body)

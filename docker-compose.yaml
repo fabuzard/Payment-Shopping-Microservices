@@ -29,4 +29,5 @@ services:
     env_file:
       - ./gateway-service/.env
     depends_on:
+      - auth-service   
       - payment-service
